@@ -9,8 +9,6 @@ import {
   Dimensions,
   TextInput
 } from "react-native";
-import PropTypes from "prop-types";
-import {ToastAndroid} from 'react-native';
 
 
 const { width, height } = Dimensions.get("window");
@@ -20,15 +18,6 @@ export default class ToDo extends Component {
     super(props);
     this.state = { isEditing: false, toDoValue: props.text };
   }
-  static propTypes = {
-    text: PropTypes.string.isRequired,
-    isCompleted: PropTypes.bool.isRequired,
-    deleteToDo: PropTypes.func.isRequired,
-    id: PropTypes.string.isRequired,
-    unCompleteToDo: PropTypes.func.isRequired,
-    completeToDo: PropTypes.func.isRequired,
-    updateToDo: PropTypes.func.isRequired
-  };
   render() {
     const { isEditing, toDoValue } = this.state;
     const {

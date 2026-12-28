@@ -7,12 +7,11 @@ import {
   TextInput,
   Dimensions,
   Platform,
-  ScrollView,
-  AsyncStorage
+  ScrollView
 } from "react-native";
-import { AppLoading } from "expo";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { randomUUID } from "expo-crypto";
 import ToDo from "./ToDo";
-import uuidv1 from "uuid/v1";
 
 const { height, width } = Dimensions.get("window");
 
@@ -28,7 +27,7 @@ export default class App extends React.Component {
   render() {
     const { newToDo, loadedToDos, toDos } = this.state;
     if (!loadedToDos) {
-      return <AppLoading />;
+      return null;
     }
     return (
       <View style={styles.container}>
@@ -86,7 +85,7 @@ export default class App extends React.Component {
     const { newToDo } = this.state;
     if (newToDo !== "") {
       this.setState(prevState => {
-        const ID = uuidv1();
+        const ID = randomUUID();
         const newToDoObject = {
           [ID]: {
             id: ID,
