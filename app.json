@@ -3,8 +3,6 @@
     "name": "WHToDo",
     "description": "made WH To Do App made with React Native",
     "slug": "WHToDo",
-    "privacy": "public",
-    "sdkVersion": "35.0.0",
     "platforms": [
       // "ios",
       "android"
@@ -13,11 +11,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images.png",
-    "splash": {
+    "plugins": [["expo-splash-screen", {
       "image": "./assets/splashlyon.png",
       "resizeMode": "contain",
       "backgroundColor": "#FFDA31"
-    },
+    }]],
     "updates": {
       "fallbackToCacheTimeout": 0
     },
